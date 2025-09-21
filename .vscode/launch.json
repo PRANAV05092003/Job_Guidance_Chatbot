@@ -1,0 +1,94 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "🚀 Launch Chatbot Interactive",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/main.py",
+            "args": ["start"],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "env": {},
+            "python": "python",
+            "stopOnEntry": false,
+            "showReturnValue": true
+        },
+        {
+            "name": "🔍 Debug Job Analysis",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/main.py",
+            "args": ["analyze", "Software Developer"],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "env": {},
+            "python": "python",
+            "stopOnEntry": false,
+            "showReturnValue": true
+        },
+        {
+            "name": "✨ Get Motivation",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/main.py",
+            "args": ["motivate"],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "env": {},
+            "python": "python",
+            "stopOnEntry": false,
+            "showReturnValue": true
+        },
+        {
+            "name": "📋 Show Version",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/main.py",
+            "args": ["version"],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "env": {},
+            "python": "python",
+            "stopOnEntry": false,
+            "showReturnValue": true
+        },
+        {
+            "name": "🧪 Debug Tests",
+            "type": "python",
+            "request": "launch",
+            "module": "pytest",
+            "args": ["tests/", "-v", "--tb=short"],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "env": {},
+            "python": "python",
+            "stopOnEntry": false,
+            "showReturnValue": true
+        },
+        {
+            "name": "🔧 Debug Setup",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/setup.py",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "env": {},
+            "python": "python",
+            "stopOnEntry": false,
+            "showReturnValue": true
+        },
+        {
+            "name": "🐍 Debug Current File",
+            "type": "python",
+            "request": "launch",
+            "program": "${file}",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "env": {},
+            "python": "python",
+            "stopOnEntry": false,
+            "showReturnValue": true
+        }
+    ]
+}

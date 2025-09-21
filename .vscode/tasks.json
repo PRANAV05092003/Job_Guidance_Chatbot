@@ -1,0 +1,198 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "🚀 Start Chatbot Interactive Mode",
+            "type": "shell",
+            "command": "python",
+            "args": ["main.py", "start"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "new",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "problemMatcher": [],
+            "detail": "Launch the interactive job guidance chatbot"
+        },
+        {
+            "label": "🔍 Analyze Job Role",
+            "type": "shell",
+            "command": "python",
+            "args": ["main.py", "analyze", "${input:jobRole}"],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "new"
+            },
+            "problemMatcher": [],
+            "detail": "Analyze a specific job role"
+        },
+        {
+            "label": "✨ Get Motivational Message",
+            "type": "shell",
+            "command": "python",
+            "args": ["main.py", "motivate"],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "new"
+            },
+            "problemMatcher": [],
+            "detail": "Get an inspiring motivational message"
+        },
+        {
+            "label": "📋 Show Version Info",
+            "type": "shell",
+            "command": "python",
+            "args": ["main.py", "version"],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "new"
+            },
+            "problemMatcher": [],
+            "detail": "Display version and system information"
+        },
+        {
+            "label": "🧪 Run All Tests",
+            "type": "shell",
+            "command": "python",
+            "args": ["-m", "pytest", "tests/", "-v"],
+            "group": "test",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "new"
+            },
+            "problemMatcher": [],
+            "detail": "Run the complete test suite"
+        },
+        {
+            "label": "🔬 Run Tests with Coverage",
+            "type": "shell",
+            "command": "python",
+            "args": ["-m", "pytest", "tests/", "-v", "--cov=src", "--cov-report=html"],
+            "group": "test",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "new"
+            },
+            "problemMatcher": [],
+            "detail": "Run tests with coverage report"
+        },
+        {
+            "label": "📦 Install Dependencies",
+            "type": "shell",
+            "command": "pip",
+            "args": ["install", "-r", "requirements.txt"],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "new"
+            },
+            "problemMatcher": [],
+            "detail": "Install all required Python packages"
+        },
+        {
+            "label": "📦 Install Development Dependencies",
+            "type": "shell",
+            "command": "pip",
+            "args": ["install", "-r", "requirements.txt", "black", "flake8", "pytest-cov"],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "new"
+            },
+            "problemMatcher": [],
+            "detail": "Install dependencies plus development tools"
+        },
+        {
+            "label": "🔧 Setup Project",
+            "type": "shell",
+            "command": "python",
+            "args": ["setup.py"],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "new"
+            },
+            "problemMatcher": [],
+            "detail": "Run automated project setup"
+        },
+        {
+            "label": "🎨 Format Code with Black",
+            "type": "shell",
+            "command": "python",
+            "args": ["-m", "black", "src/", "tests/", "main.py", "setup.py"],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "new"
+            },
+            "problemMatcher": [],
+            "detail": "Format all Python code with Black"
+        },
+        {
+            "label": "🔍 Lint Code with Flake8",
+            "type": "shell",
+            "command": "python",
+            "args": ["-m", "flake8", "src/", "tests/", "main.py", "setup.py"],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "new"
+            },
+            "problemMatcher": [],
+            "detail": "Check code quality with Flake8"
+        },
+        {
+            "label": "🧹 Clean Cache Files",
+            "type": "shell",
+            "command": "python",
+            "args": ["-c", "import shutil, os; [shutil.rmtree(p) for p in ['__pycache__', '.pytest_cache', 'src/__pycache__', 'tests/__pycache__'] if os.path.exists(p)]"],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "new"
+            },
+            "problemMatcher": [],
+            "detail": "Remove Python cache and temporary files"
+        }
+    ],
+    "inputs": [
+        {
+            "id": "jobRole",
+            "description": "Enter the job role to analyze",
+            "default": "Software Developer",
+            "type": "promptString"
+        }
+    ]
+}

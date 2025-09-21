@@ -1,0 +1,197 @@
+{
+    "folders": [
+        {
+            "name": "Job Guidance Chatbot",
+            "path": "."
+        }
+    ],
+    "settings": {
+        "python.pythonPath": "python",
+        "python.defaultInterpreterPath": "python",
+        "python.terminal.activateEnvironment": true,
+        "python.linting.enabled": true,
+        "python.linting.pylintEnabled": true,
+        "python.formatting.provider": "black",
+        "python.testing.pytestEnabled": true,
+        "python.testing.pytestArgs": [
+            "tests"
+        ],
+        "python.testing.unittestEnabled": false,
+        "python.testing.nosetestsEnabled": false,
+        "files.exclude": {
+            "**/__pycache__": true,
+            "**/*.pyc": true,
+            "**/*.pyo": true,
+            "**/*.egg-info": true,
+            ".pytest_cache": true
+        },
+        "terminal.integrated.defaultProfile.windows": "PowerShell",
+        "terminal.integrated.cwd": "${workspaceFolder}",
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+            "source.organizeImports": true
+        }
+    },
+    "tasks": {
+        "version": "2.0.0",
+        "tasks": [
+            {
+                "label": "🚀 Start Chatbot Interactive Mode",
+                "type": "shell",
+                "command": "python",
+                "args": ["main.py", "start"],
+                "group": {
+                    "kind": "build",
+                    "isDefault": true
+                },
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": true,
+                    "panel": "new",
+                    "showReuseMessage": true,
+                    "clear": false
+                },
+                "problemMatcher": []
+            },
+            {
+                "label": "🔍 Analyze Job Role",
+                "type": "shell",
+                "command": "python",
+                "args": ["main.py", "analyze", "${input:jobRole}"],
+                "group": "build",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": true,
+                    "panel": "new"
+                },
+                "problemMatcher": []
+            },
+            {
+                "label": "✨ Get Motivational Message",
+                "type": "shell",
+                "command": "python",
+                "args": ["main.py", "motivate"],
+                "group": "build",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": true,
+                    "panel": "new"
+                },
+                "problemMatcher": []
+            },
+            {
+                "label": "🧪 Run Tests",
+                "type": "shell",
+                "command": "python",
+                "args": ["-m", "pytest", "tests/", "-v"],
+                "group": "test",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": true,
+                    "panel": "new"
+                },
+                "problemMatcher": []
+            },
+            {
+                "label": "📦 Install Dependencies",
+                "type": "shell",
+                "command": "pip",
+                "args": ["install", "-r", "requirements.txt"],
+                "group": "build",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": true,
+                    "panel": "new"
+                },
+                "problemMatcher": []
+            },
+            {
+                "label": "🔧 Setup Project",
+                "type": "shell",
+                "command": "python",
+                "args": ["setup.py"],
+                "group": "build",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": true,
+                    "panel": "new"
+                },
+                "problemMatcher": []
+            }
+        ],
+        "inputs": [
+            {
+                "id": "jobRole",
+                "description": "Enter the job role to analyze",
+                "default": "Software Developer",
+                "type": "promptString"
+            }
+        ]
+    },
+    "launch": {
+        "version": "0.2.0",
+        "configurations": [
+            {
+                "name": "🚀 Launch Chatbot Interactive",
+                "type": "python",
+                "request": "launch",
+                "program": "${workspaceFolder}/main.py",
+                "args": ["start"],
+                "console": "integratedTerminal",
+                "cwd": "${workspaceFolder}",
+                "env": {},
+                "python": "python"
+            },
+            {
+                "name": "🔍 Debug Job Analysis",
+                "type": "python",
+                "request": "launch",
+                "program": "${workspaceFolder}/main.py",
+                "args": ["analyze", "Data Scientist"],
+                "console": "integratedTerminal",
+                "cwd": "${workspaceFolder}",
+                "env": {},
+                "python": "python"
+            },
+            {
+                "name": "🧪 Debug Tests",
+                "type": "python",
+                "request": "launch",
+                "module": "pytest",
+                "args": ["tests/", "-v"],
+                "console": "integratedTerminal",
+                "cwd": "${workspaceFolder}",
+                "env": {},
+                "python": "python"
+            },
+            {
+                "name": "✨ Get Motivation",
+                "type": "python",
+                "request": "launch",
+                "program": "${workspaceFolder}/main.py",
+                "args": ["motivate"],
+                "console": "integratedTerminal",
+                "cwd": "${workspaceFolder}",
+                "env": {},
+                "python": "python"
+            }
+        ]
+    },
+    "extensions": {
+        "recommendations": [
+            "ms-python.python",
+            "ms-python.vscode-pylance",
+            "ms-python.black-formatter",
+            "ms-toolsai.jupyter",
+            "streetsidesoftware.code-spell-checker",
+            "ms-vscode.vscode-json",
+            "redhat.vscode-yaml"
+        ]
+    }
+}
